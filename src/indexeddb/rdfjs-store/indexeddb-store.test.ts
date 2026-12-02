@@ -4,7 +4,7 @@ import "fake-indexeddb/auto";
 import type * as rdfjs from "@rdfjs/types";
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { DataFactory } from "@wazoo/sparql-engine";
+import { DataFactory } from "@wazootech/sparql-engine";
 import { IndexeddbStore } from "@/indexeddb/rdfjs-store/indexeddb-store.ts";
 
 const { namedNode, literal, defaultGraph, quad, blankNode } = DataFactory;

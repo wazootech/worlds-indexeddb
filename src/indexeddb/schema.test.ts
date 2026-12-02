@@ -4,7 +4,7 @@
 import "fake-indexeddb/auto";
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { DataFactory } from "@wazoo/sparql-engine";
+import { DataFactory } from "@wazootech/sparql-engine";
 import { IndexeddbStore } from "@/indexeddb/rdfjs-store/indexeddb-store.ts";
 import { IdbChunkStore } from "@/indexeddb/search-index/idb-chunk-store.ts";
 import { createIndexeddbWorldsSdk } from "@/indexeddb/sdk/create-indexeddb-sdk.ts";

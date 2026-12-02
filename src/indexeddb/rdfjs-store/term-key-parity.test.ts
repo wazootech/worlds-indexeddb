@@ -1,12 +1,12 @@
-// Term-key parity: @worlds/indexeddb's row keys must never diverge from the
+// Term-key parity: @wazootech/worlds-indexeddb's row keys must never diverge from the
 // engine's, since both packages key quads by RDF-term identity. The store
 // owns its copy of termKey (it must not import the engine), so this suite
 // pins the two implementations together on a term corpus covering every
 // termType, literal language/datatype, and RDF-star nesting.
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { DataFactory } from "@wazoo/sparql-engine";
-import { termKey as engineTermKey } from "@wazoo/sparql-engine/term";
+import { DataFactory } from "@wazootech/sparql-engine";
+import { termKey as engineTermKey } from "@wazootech/sparql-engine/term";
 import { termKey as localTermKey } from "@/indexeddb/term/term-key.ts";
 
 const { namedNode, blankNode, variable, literal, defaultGraph, quad } =
@@ -31,7 +31,7 @@ const corpus = [
   quad(ex("s"), ex("p"), quad(ex("a"), ex("b"), ex("c"))),
 ];
 
-test("term-key parity — @worlds/indexeddb matches @wazoo/sparql-engine on the term corpus", () => {
+test("term-key parity — @wazootech/worlds-indexeddb matches @wazootech/sparql-engine on the term corpus", () => {
   for (const term of corpus) {
     assert.deepStrictEqual(
       localTermKey(term),

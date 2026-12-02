@@ -2,9 +2,9 @@
  * IndexeddbStore — durable, zero-dependency RDF/JS Store over IndexedDB.
  *
  * The IndexedDB quad primitive for the Worlds ecosystem, packaged with the
- * worlds impl per the agreed pattern (`SqliteStore` in `@worlds/sqlite`,
- * `LibsqlRdfjsStore` in `@worlds/libsql`, `PostgresRdfjsStore` in
- * `@worlds/postgres`). The storage layout and match() access-path strategy
+ * worlds impl per the agreed pattern (`SqliteStore` in `@wazootech/worlds-sqlite`,
+ * `LibsqlRdfjsStore` in `@wazootech/worlds-libsql`, `PostgresRdfjsStore` in
+ * `@wazootech/worlds-postgres`). The storage layout and match() access-path strategy
  * follow the decision recorded on sparql-engine#163 (map #162):
  *
  * - one object store (default name "quads") keyed by a composite quad key —
@@ -41,7 +41,7 @@
  * transaction — kept for the rdfjs.Store shape.
  */
 import type * as rdfjs from "@rdfjs/types";
-import { DataFactory } from "@wazoo/sparql-engine";
+import { DataFactory } from "@wazootech/sparql-engine";
 import {
   fromQuadRow,
   quadKey,
@@ -52,7 +52,7 @@ import { IdbQuadStream } from "@/indexeddb/rdfjs-store/idb-stream.ts";
 import { type ChunkWrite, writeChunks } from "./chunk-write.ts";
 import { DB_VERSION, upgradeSchema } from "@/indexeddb/schema.ts";
 import { sameRdfTerm, termKey } from "@/indexeddb/term/term-key.ts";
-import type { Patch } from "@worlds/sdk";
+import type { Patch } from "@wazootech/worlds-sdk";
 import {
   type IndexeddbTransaction,
   PatchTransaction,

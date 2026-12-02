@@ -1,11 +1,11 @@
-import type { SparqlEngineInterface } from "@wazoo/sparql-engine";
-import { WazooSparqlEngine } from "@wazoo/sparql-engine";
-import { WorldsSdk, type WorldsSdkInterface } from "@worlds/sdk";
-import { RdfjsQuadStore } from "@worlds/sdk/rdfjs";
-import type { TextSplitterInterface } from "@worlds/sdk/search-index/quad-chunker";
-import type { EmbeddingService } from "@worlds/sdk/search-index/embedding-service";
-import type { SearchIndexOnImport } from "@worlds/sdk/search-index";
-import type { QuadCriteria } from "@worlds/sdk/quad-store";
+import type { SparqlEngineInterface } from "@wazootech/sparql-engine";
+import { WazooSparqlEngine } from "@wazootech/sparql-engine";
+import { WorldsSdk, type WorldsSdkInterface } from "@wazootech/worlds-sdk";
+import { RdfjsQuadStore } from "@wazootech/worlds-sdk/rdfjs";
+import type { TextSplitterInterface } from "@wazootech/worlds-sdk/search-index/quad-chunker";
+import type { EmbeddingService } from "@wazootech/worlds-sdk/search-index/embedding-service";
+import type { SearchIndexOnImport } from "@wazootech/worlds-sdk/search-index";
+import type { QuadCriteria } from "@wazootech/worlds-sdk/quad-store";
 import { IndexeddbStore } from "@/indexeddb/rdfjs-store/mod.ts";
 import { IdbChunkStore } from "@/indexeddb/search-index/mod.ts";
 import { IndexeddbSearchIndex } from "@/indexeddb/search-index/mod.ts";
@@ -126,7 +126,7 @@ export async function createIndexeddbWorldsSdk(
     index = searchIndex;
   } else {
     // Fallback: scan-based search (no chunking, no hybrid).
-    const { RdfjsSearchIndex } = await import("@worlds/sdk/rdfjs");
+    const { RdfjsSearchIndex } = await import("@wazootech/worlds-sdk/rdfjs");
     searchIndex = new RdfjsSearchIndex(store);
   }
 

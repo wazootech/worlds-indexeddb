@@ -1,5 +1,5 @@
-import { DataFactory } from "@wazoo/sparql-engine";
-import { hashQuad } from "@worlds/sdk/quad-store";
+import { DataFactory } from "@wazootech/sparql-engine";
+import { hashQuad } from "@wazootech/worlds-sdk/quad-store";
 
 const { literal, namedNode, quad: createQuad, defaultGraph } = DataFactory;
 
@@ -17,7 +17,7 @@ export interface BuildSearchResultIdOptions {
 
 /**
  * buildSearchResultId computes a stable id from the discovery-facing literal
- * text (mirror of the libsql and @worlds/sdk/rdfjs implementations, so
+ * text (mirror of the libsql and @wazootech/worlds-sdk/rdfjs implementations, so
  * identical worlds produce identical search result ids across backends).
  */
 export async function buildSearchResultId(

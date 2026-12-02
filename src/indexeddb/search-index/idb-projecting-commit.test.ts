@@ -1,10 +1,10 @@
 import "fake-indexeddb/auto";
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { DataFactory } from "@wazoo/sparql-engine";
-import type { EmbeddingService } from "@worlds/sdk/search-index/embedding-service";
-import { FakeEmbeddingService } from "@worlds/sdk/search-index/embedding-service";
-import { hashQuad } from "@worlds/sdk/quad-store";
+import { DataFactory } from "@wazootech/sparql-engine";
+import type { EmbeddingService } from "@wazootech/worlds-sdk/search-index/embedding-service";
+import { FakeEmbeddingService } from "@wazootech/worlds-sdk/search-index/embedding-service";
+import { hashQuad } from "@wazootech/worlds-sdk/quad-store";
 import { createIndexeddbWorldsSdk } from "@/indexeddb/sdk/create-indexeddb-sdk.ts";
 import {
   collectQuads,

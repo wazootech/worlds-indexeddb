@@ -10,7 +10,7 @@ import { RecursiveCharacterTextSplitter } from "@langchain/textsplitters";
 
 // USE lite runs entirely in-browser via TF.js — no API key, no server.
 // The model (~6 MB) downloads from TF Hub on first use and is cached.
-import { UniversalSentenceEncoderEmbeddingService } from "@worlds/sdk/tfjs-use";
+import { UniversalSentenceEncoderEmbeddingService } from "@wazootech/worlds-sdk/tfjs-use";
 
 const embeddingService = new UniversalSentenceEncoderEmbeddingService();
 

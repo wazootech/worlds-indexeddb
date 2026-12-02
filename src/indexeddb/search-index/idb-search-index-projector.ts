@@ -5,12 +5,12 @@
  */
 
 import type * as rdfjs from "@rdfjs/types";
-import type { TextSplitterInterface } from "@worlds/sdk/search-index/quad-chunker";
+import type { TextSplitterInterface } from "@wazootech/worlds-sdk/search-index/quad-chunker";
 import {
   chunkAndEmbedQuads,
   type EmbeddedChunk,
-} from "@worlds/sdk/search-index/quad-chunker";
-import type { EmbeddingService } from "@worlds/sdk/search-index/embedding-service";
+} from "@wazootech/worlds-sdk/search-index/quad-chunker";
+import type { EmbeddingService } from "@wazootech/worlds-sdk/search-index/embedding-service";
 import type { IdbChunkStore, SearchChunkRecord } from "./idb-chunk-store.ts";
 
 /** ProjectorOptions configures the search chunk projector. */
