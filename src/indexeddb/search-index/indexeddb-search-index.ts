@@ -19,8 +19,10 @@ import type {
 import type { TextSplitterInterface } from "@wazootech/worlds-sdk/search-index/quad-chunker";
 import type { EmbeddingService } from "@wazootech/worlds-sdk/search-index/embedding-service";
 import type * as rdfjs from "@rdfjs/types";
+import { DataFactory } from "@wazootech/sparql-engine";
+import { filterQuads } from "@wazootech/worlds-sdk/quad-store";
 import { buildSearchResultId } from "./build-search-result-id.ts";
-import type { IdbChunkStore } from "./idb-chunk-store.ts";
+import type { IdbChunkStore, SearchChunkRecord } from "./idb-chunk-store.ts";
 import {
   fuseWithRrf,
   searchKeyword,
@@ -76,6 +78,17 @@ export interface IndexeddbSearchIndexOptions {
   quadsStore?: rdfjs.Store & { size: number };
 }
 
+/** chunkQuad returns the quad a chunk came from; a chunk stores only term values. */
+function chunkQuad(chunk: SearchChunkRecord): rdfjs.Quad {
+  const { literal, namedNode, quad } = DataFactory;
+  return quad(
+    namedNode(chunk.subject),
+    namedNode(chunk.predicate),
+    literal(chunk.value),
+    namedNode(chunk.graph),
+  );
+}
+
 /**
  * IndexeddbSearchIndex implements hybrid keyword + vector search entirely
  * in JS over IndexedDB. It stores search chunks in a separate IDB object
@@ -89,7 +102,7 @@ export class IndexeddbSearchIndex implements SearchIndexInterface {
    * search executes a hybrid keyword + vector query against the IDB chunk
    * store. The pipeline:
    * 1. Embed the query (graceful fallback to keyword-only on failure)
-   * 2. Load all chunks from IDB
+   * 2. Load the chunks from IDB, without the ones the request excludes
    * 3. Run keyword scoring (TF-IDF) and/or vector scoring (cosine)
    * 4. Fuse with RRF if both branches produced results
    */
@@ -116,8 +129,11 @@ export class IndexeddbSearchIndex implements SearchIndexInterface {
       }
     }
 
-    // 2. Load all chunks from IDB
-    const allChunks = await this.options.chunkStore.getAllChunks();
+    // 2. Load the chunks from IDB that the request doesn't exclude
+    const isWanted = filterQuads({ exclude: request.exclude });
+    const chunks = (await this.options.chunkStore.getAllChunks()).filter(
+      (chunk) => isWanted(chunkQuad(chunk)),
+    );
 
     // 3. Determine search mode and execute
     const hasQuery = request.query && request.query.trim().length > 0;
@@ -130,10 +146,10 @@ export class IndexeddbSearchIndex implements SearchIndexInterface {
     };
 
     const keywordResults = hasQuery
-      ? searchKeyword(request.query, allChunks, searchLimit, filter)
+      ? searchKeyword(request.query, chunks, searchLimit, filter)
       : [];
     const vectorResults = hasVector
-      ? searchVector(queryVector!, allChunks, searchLimit, filter)
+      ? searchVector(queryVector!, chunks, searchLimit, filter)
       : [];
 
     // 4. Fuse with RRF if both branches produced results
