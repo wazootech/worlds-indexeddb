@@ -1,12 +1,15 @@
 import type * as rdfjs from "@rdfjs/types";
-import type { ReindexRequest, ReindexResponse } from "@worlds/sdk/search-index";
+import type {
+  ReindexRequest,
+  ReindexResponse,
+} from "@wazootech/worlds-sdk/search-index";
 import {
   type ChunkRebuildDriver,
   type RebuildPage,
   type RebuildScope,
   rebuildSearchIndex,
-} from "@worlds/sdk/search-index";
-import type { EmbeddedChunk } from "@worlds/sdk/search-index/quad-chunker";
+} from "@wazootech/worlds-sdk/search-index";
+import type { EmbeddedChunk } from "@wazootech/worlds-sdk/search-index/quad-chunker";
 import { IndexeddbStore } from "@/indexeddb/rdfjs-store/indexeddb-store.ts";
 import { pageStoredQuads } from "@/indexeddb/rdfjs-store/page-quads.ts";
 import type { IndexeddbSearchIndexOptions } from "./indexeddb-search-index.ts";

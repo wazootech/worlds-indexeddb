@@ -3,7 +3,7 @@ import { test } from "node:test";
 import {
   type CommitConformanceContract,
   runCommitConformanceSuite,
-} from "@worlds/sdk/testing";
+} from "@wazootech/worlds-sdk/testing";
 import {
   createIdbSubject,
   type IdbSubject,

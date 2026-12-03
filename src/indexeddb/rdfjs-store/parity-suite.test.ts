@@ -1,7 +1,7 @@
 /**
  * Phase-4 parity suite (workspace#69/#70, #72) — consumes the shared
- * @worlds/sdk/testing harness with the zero-dependency in-memory reference
- * (@worlds/sdk/memory's createMemoryWorldsSdk) against the indexeddb SDK facade
+ * @wazootech/worlds-sdk/testing harness with the zero-dependency in-memory reference
+ * (@wazootech/worlds-sdk/memory's createMemoryWorldsSdk) against the indexeddb SDK facade
  * (createIndexeddbWorldsSdk over the real IndexeddbStore).
  *
  * Every candidate factory call uses a fresh, uniquely-named database so no
@@ -14,9 +14,9 @@
 import "fake-indexeddb/auto";
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { parityCorpus, runParitySuite } from "@worlds/sdk/testing";
-import { createMemoryWorldsSdk } from "@worlds/sdk/memory";
-import type { WorldsSdkInterface } from "@worlds/sdk";
+import { parityCorpus, runParitySuite } from "@wazootech/worlds-sdk/testing";
+import { createMemoryWorldsSdk } from "@wazootech/worlds-sdk/memory";
+import type { WorldsSdkInterface } from "@wazootech/worlds-sdk";
 import { createIndexeddbWorldsSdk } from "@/indexeddb/sdk/mod.ts";
 
 let dbCounter = 0;
@@ -26,7 +26,7 @@ function createFreshIndexeddbWorldsSdk(): Promise<WorldsSdkInterface> {
   });
 }
 
-test("parity suite - @worlds/indexeddb agrees with the in-memory reference on the full corpus", async () => {
+test("parity suite - @wazootech/worlds-indexeddb agrees with the in-memory reference on the full corpus", async () => {
   const report = await runParitySuite({
     reference: () => createMemoryWorldsSdk(),
     candidate: () => createFreshIndexeddbWorldsSdk(),

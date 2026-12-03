@@ -15,9 +15,9 @@ import type {
   SearchRequest,
   SearchResponse,
   SearchResult,
-} from "@worlds/sdk/search-index";
-import type { TextSplitterInterface } from "@worlds/sdk/search-index/quad-chunker";
-import type { EmbeddingService } from "@worlds/sdk/search-index/embedding-service";
+} from "@wazootech/worlds-sdk/search-index";
+import type { TextSplitterInterface } from "@wazootech/worlds-sdk/search-index/quad-chunker";
+import type { EmbeddingService } from "@wazootech/worlds-sdk/search-index/embedding-service";
 import type * as rdfjs from "@rdfjs/types";
 import { buildSearchResultId } from "./build-search-result-id.ts";
 import type { IdbChunkStore } from "./idb-chunk-store.ts";

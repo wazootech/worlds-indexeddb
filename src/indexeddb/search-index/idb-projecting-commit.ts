@@ -2,9 +2,9 @@ import type {
   Patch,
   QuadFilter,
   TransactionContext,
-} from "@worlds/sdk/quad-store";
-import type { SearchIndexOnImport } from "@worlds/sdk/search-index";
-import { prepareCommit } from "@worlds/sdk/search-index";
+} from "@wazootech/worlds-sdk/quad-store";
+import type { SearchIndexOnImport } from "@wazootech/worlds-sdk/search-index";
+import { prepareCommit } from "@wazootech/worlds-sdk/search-index";
 import type { IndexeddbStore } from "@/indexeddb/rdfjs-store/indexeddb-store.ts";
 import { quadKey } from "@/indexeddb/rdfjs-store/quad-record.ts";
 import { findStoredQuadKeys } from "@/indexeddb/rdfjs-store/stored-quad-keys.ts";

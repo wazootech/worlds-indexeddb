@@ -5,13 +5,13 @@
   <br /><br />
   <em>IndexedDB durable backend for Worlds — RDF/JS quad store, hybrid search, and SDK factory, browser-native.</em>
   <br /><br />
-  <a href="https://jsr.io/@worlds/indexeddb"><img src="https://jsr.io/badges/@worlds/indexeddb" alt="JSR" /></a>
+  <a href="https://www.npmjs.com/package/@wazootech/worlds-indexeddb"><img src="https://img.shields.io/npm/v/%40wazootech%2Fworlds-indexeddb" alt="npm" /></a>
   <a href="https://github.com/wazootech/worlds-indexeddb"><img src="https://img.shields.io/badge/GitHub-black?logo=github" alt="GitHub" /></a>
 </p>
 
-A browser-native, durable backend for the [`@worlds`](https://jsr.io/@worlds)
-ecosystem — the same role `@worlds/sqlite` plays server-side. Provides an RDF/JS
-quad store over IndexedDB, hybrid search (TF-IDF + optional cosine vector
+A browser-native, durable backend for
+[`@wazootech/worlds-sdk`](https://www.npmjs.com/package/@wazootech/worlds-sdk) —
+the same role `@wazootech/worlds-sqlite` plays server-side. Provides an RDF/JS quad store over IndexedDB, hybrid search (TF-IDF + optional cosine vector
 similarity, fused with RRF), and a `createIndexeddbWorldsSdk` factory that wires
 the full Worlds SDK facade.
 
@@ -20,50 +20,48 @@ the full Worlds SDK facade.
 ### Package managers
 
 ```sh
-# Deno (first-class JSR support)
-deno add jsr:@worlds/indexeddb
-
-# Bun / npm / pnpm / Yarn (via JSR npm compatibility layer)
-npx jsr add @worlds/indexeddb
+npm install @wazootech/worlds-indexeddb @wazootech/sparql-engine
+bun add @wazootech/worlds-indexeddb @wazootech/sparql-engine
+deno add npm:@wazootech/worlds-indexeddb npm:@wazootech/sparql-engine
 ```
+
+Deno waits a day before it installs a new release. To get one sooner, add
+`--minimum-dependency-age=0` to the command.
+
+Versions up to 0.3.3 were published on JSR as `@worlds/indexeddb`. Only the name, the
+registry and the license changed: every import path and export is the same, and so
+is the stored data. Move every Wazoo package in an app at once, because an app that
+mixes old and new names loads two copies of the SPARQL engine, and two copies can
+merge unrelated blank nodes in stored data.
 
 ### CDN (browser / no build step)
 
-[esm.sh](https://esm.sh) serves JSR packages as ES modules — no install, no
+[esm.sh](https://esm.sh) serves npm packages as ES modules — no install, no
 bundler needed.
-
-```js
-import { createIndexeddbWorldsSdk } from "https://esm.sh/jsr/@worlds/indexeddb@0.1.0";
-```
-
-With an import map:
 
 ```html
 <script type="importmap">
   {
     "imports": {
-      "@worlds/indexeddb": "https://esm.sh/jsr/@worlds/indexeddb@0.1.0"
+      "@wazootech/worlds-indexeddb": "https://esm.sh/@wazootech/worlds-indexeddb"
     }
   }
 </script>
 <script type="module">
-  import { createIndexeddbWorldsSdk } from "@worlds/indexeddb";
+  import { createIndexeddbWorldsSdk } from "@wazootech/worlds-indexeddb";
 </script>
 ```
 
-Pin to an exact build for deterministic caching:
-
-```js
-import { createIndexeddbWorldsSdk } from "https://esm.sh/jsr/@worlds/indexeddb@0.1.0?pin=v1724100000";
-```
+Add a version to the address, such as `@wazootech/worlds-indexeddb@<version>`, so that a new
+release can't change your page.
 
 ## Usage
 
 ### Basic: quad store + SPARQL
 
 ```typescript
-import { IndexeddbStore } from "@worlds/indexeddb/rdfjs-store";
-import { WazooSparqlEngine } from "@wazoo/sparql-engine";
+import { IndexeddbStore } from "@wazootech/worlds-indexeddb/rdfjs-store";
+import { WazooSparqlEngine } from "@wazootech/sparql-engine";
 
 const store = new IndexeddbStore({ dbName: "wazoo-playground" });
 const engine = new WazooSparqlEngine({
@@ -79,10 +77,10 @@ const result = await engine.execute({
 ### Full client: quad store + hybrid search + SPARQL
 
 ```typescript
-import { createIndexeddbWorldsSdk } from "@worlds/indexeddb/sdk";
+import { createIndexeddbWorldsSdk } from "@wazootech/worlds-indexeddb/sdk";
 import { RecursiveCharacterTextSplitter } from "@langchain/textsplitters";
 
-import { UniversalSentenceEncoderEmbeddingService } from "@worlds/sdk/tfjs-use";
+import { UniversalSentenceEncoderEmbeddingService } from "@wazootech/worlds-sdk/tfjs-use";
 
 // USE lite runs entirely in-browser via TF.js — no API key, no server.
 // The model (~6 MB) downloads from TF Hub on first use and is cached.
@@ -122,27 +120,41 @@ const [searchResult, sparqlResult] = await Promise.all([
 
 ```bash
 bun install --frozen-lockfile
-bun run ci   # format, lint, type check, manifest check and tests
+bun run ci   # format, lint, type check and tests
 ```
+
+`bun run build && bun run check:package` builds the npm package, installs it in an
+empty project, and uses it on Node.js, Bun and Deno with a fake IndexedDB. All
+three must be on your PATH. CI runs it on Linux and Windows.
+
+`scripts/package-exports.json` lists every exported name: update it when you add or
+remove one on purpose. Nothing is bundled into `dist/`, and `deps` in
+`tsdown.config.ts` fails the build if that changes.
 
 ## Releases
 
 Every push to `main` runs the [Publish workflow](.github/workflows/publish.yml),
-which publishes only when `jsr.json`'s `version` is not yet on JSR:
+which publishes only when `package.json`'s `version` is not yet on npm:
 
 - **Release PR** (bumps `version`): merging it publishes the new version of
-  `@worlds/indexeddb`.
+  `@wazootech/worlds-indexeddb`.
 - **Routine PR** (no bump): the Publish job skips green with a notice. That is
   expected, not a failure.
 
-To release, bump `version` in `jsr.json` (minor for additive public API, patch
-for fixes) in the PR that should ship. The workflow publishes with
-`bunx jsr publish`, which needs no Deno install on the runner.
+To release, bump `version` in `package.json` (a patch, unless the change breaks
+callers) in the PR that should ship. A version with a suffix, such as
+`0.4.0-rc.0`, goes to the `next` tag instead of `latest`.
+
+npm accepts the publish because this repository's `publish.yml` is the package's
+trusted publisher, so there is no npm token to store or rotate. After publishing,
+a second job installs the new version from npm and checks it. If only that job
+fails, re-run it on its own.
 
 ## Design notes
 
-- **Zero runtime dependencies** — the IndexedDB API is a browser builtin; the
-  only npm/JSR imports are type-only (`@rdfjs/types`) and dev/test-only
+- **No storage dependencies** — the IndexedDB API is a browser builtin. Apart from
+  `@wazootech/worlds-sdk` and `@wazootech/sparql-engine`, the only imports from npm are type-only
+  (`@rdfjs/types`) and dev/test-only
   (`fake-indexeddb` powers the test substrate — Deno, Bun and Node have no native IndexedDB).
 - **Storage layout (sparql-engine#163)** — one object store keyed by a composite
   quad key (the four position term keys joined by NUL), with per-position
@@ -154,7 +166,7 @@ for fixes) in the PR that should ship. The workflow publishes with
   apply inside a single IndexedDB readwrite transaction: crash-safe and durable
   by construction; `applyPatch` clears first for replace-mode imports.
 - **Term identity** — row keys use the engine's `termKey` scheme, vendored
-  in-repo and pinned by `term-key-parity.test.ts`, like `@worlds/sqlite`.
+  in-repo and pinned by `term-key-parity.test.ts`, like `@wazootech/worlds-sqlite`.
 - **Hybrid search (phase 2)** — `textSplitter` enables TF-IDF keyword search
   over chunked literals; `embeddingService` adds cosine vector similarity; both
   together give hybrid search fused with Reciprocal Rank Fusion (k=60, matching
@@ -179,7 +191,7 @@ for fixes) in the PR that should ship. The workflow publishes with
   streams), `countQuads()`/`getQuads()` return promises, and `size` is a live
   count refreshed after each write transaction.
 - **Converged with the SQL core** (worlds-sdk-ts#265) — the behaviors below
-  match `@worlds/sqlite`'s shared commit and rebuild, and
+  match `@wazootech/worlds-sqlite`'s shared commit and rebuild, and
   `idb-sql-parity.test.ts` keeps them red-on-drift: a scoped reindex
   (`include`/`exclude`, on the request or the options) replaces only the chunk
   rows of the in-scope quads and clears nothing, while an unscoped one replaces
@@ -201,3 +213,7 @@ for fixes) in the PR that should ship. The workflow publishes with
   Not verified against SQL: how `ftsValueOf` and `vectorDimensions` are applied
   (here the chunk text is lowercased for keyword scoring, embeddings use the
   original text, and `vectorDimensions` is not forwarded to the projector).
+
+## License
+
+[MIT](LICENSE). Versions up to 0.3.3, on JSR, are WTFPL.

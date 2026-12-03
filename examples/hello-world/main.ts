@@ -6,8 +6,8 @@
  */
 import "fake-indexeddb/auto";
 import { IndexeddbStore } from "../../src/indexeddb/rdfjs-store/mod.ts";
-import { WazooSparqlEngine } from "@wazoo/sparql-engine";
-import { DataFactory } from "@wazoo/sparql-engine";
+import { WazooSparqlEngine } from "@wazootech/sparql-engine";
+import { DataFactory } from "@wazootech/sparql-engine";
 
 const { namedNode, literal, quad } = DataFactory;
 
@@ -55,7 +55,8 @@ if (result.kind === "select") {
   }
 }
 
-// Clean up the database.
+// Clean up the database. Deleting it waits until every connection is closed.
+store.close();
 const dbReq = indexedDB.deleteDatabase("hello-world");
 await new Promise<void>((resolve, reject) => {
   dbReq.onsuccess = () => resolve();

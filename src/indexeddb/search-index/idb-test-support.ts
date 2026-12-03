@@ -3,9 +3,9 @@ import type * as rdfjs from "@rdfjs/types";
 import type {
   CommitConformanceCreateOptions,
   CommitConformanceSubject,
-} from "@worlds/sdk/testing";
-import type { QuadFilter } from "@worlds/sdk/quad-store";
-import type { TextSplitterInterface } from "@worlds/sdk/search-index/quad-chunker";
+} from "@wazootech/worlds-sdk/testing";
+import type { QuadFilter } from "@wazootech/worlds-sdk/quad-store";
+import type { TextSplitterInterface } from "@wazootech/worlds-sdk/search-index/quad-chunker";
 import { IndexeddbStore } from "@/indexeddb/rdfjs-store/indexeddb-store.ts";
 import { IdbChunkStore } from "./idb-chunk-store.ts";
 import { createProjectingCommit } from "./idb-projecting-commit.ts";

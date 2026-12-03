@@ -1,5 +1,5 @@
 import type * as rdfjs from "@rdfjs/types";
-import type { Patch } from "@worlds/sdk";
+import type { Patch } from "@wazootech/worlds-sdk";
 import { quadKey } from "@/indexeddb/rdfjs-store/quad-record.ts";
 
 /**

@@ -7,7 +7,7 @@ type Listener = (...args: any[]) => void;
 
 /**
  * IdbQuadStream is a minimal RDF/JS Stream backed by an IndexedDB cursor,
- * with the same listener semantics as `@worlds/sqlite`'s MemoryStream but
+ * with the same listener semantics as `@wazootech/worlds-sqlite`'s MemoryStream but
  * driven asynchronously by IDB request events:
  *
  * - attaching a `data` listener switches to flow mode and emits each quad as
