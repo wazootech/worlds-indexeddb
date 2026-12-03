@@ -13,3 +13,6 @@ coverage/
 dist/
 # npm pack output.
 *.tgz
+# Mutation tests.
+.stryker-tmp/
+reports/
