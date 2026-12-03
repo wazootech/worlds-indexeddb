@@ -127,6 +127,13 @@ bun run ci   # format, lint, type check and tests
 empty project, and uses it on Node.js, Bun and Deno with a fake IndexedDB. All
 three must be on your PATH. CI runs it on Linux and Windows.
 
+After writing tests, run `bun run mutation --mutate src/indexeddb/schema.ts` on the
+source files they cover, one by one or with commas. Add `:10-40` to a path to check
+only those lines. Stryker changes the code in small ways and lists each change that
+no test noticed ("Survived"). Read that list: each one is a gap in the tests, or a
+change that makes no difference. Don't write a test just to raise the score, and
+don't run it in CI.
+
 `scripts/package-exports.json` lists every exported name: update it when you add or
 remove one on purpose. Nothing is bundled into `dist/`, and `deps` in
 `tsdown.config.ts` fails the build if that changes.
