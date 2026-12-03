@@ -5,6 +5,11 @@
  */
 
 import type { SearchChunkRecord } from "./idb-chunk-store.ts";
+import {
+  computeTermFrequencies,
+  countPhrase,
+  normalizeWords,
+} from "./keyword-text.ts";
 
 /** IDB_SEARCH_STOPWORDS are common English words excluded from keyword scoring. */
 const IDB_SEARCH_STOPWORDS = new Set([
@@ -65,43 +70,35 @@ const IDB_SEARCH_STOPWORDS = new Set([
 ]);
 
 /**
- * tokenize splits text into lowercase word tokens, stripping punctuation and
- * filtering stopwords.
+ * tokenize splits a query into normalized words without stopwords. A word with
+ * punctuation inside keeps its parts together: "covid-19" is "covid 19".
  */
 export function tokenize(text: string): string[] {
   return text
-    .toLowerCase()
     .split(/\s+/)
-    .map((token) => token.replace(/[^\p{L}\p{N}\p{M}]+/gu, ""))
-    .filter((token) => token.length > 0 && !IDB_SEARCH_STOPWORDS.has(token));
-}
-
-/**
- * computeTermFrequencies computes raw term frequency for a tokenized document.
- */
-function computeTermFrequencies(tokens: string[]): Map<string, number> {
-  const tf = new Map<string, number>();
-  for (const token of tokens) {
-    tf.set(token, (tf.get(token) ?? 0) + 1);
-  }
-  return tf;
+    .map(normalizeWords)
+    .filter(
+      (token) =>
+        token.length > 0 &&
+        !IDB_SEARCH_STOPWORDS.has(token.replaceAll(" ", "")),
+    );
 }
 
 /**
  * computeIdf computes inverse document frequency for query terms across a
- * corpus of chunks.
+ * corpus of normalized chunk texts.
  */
 function computeIdf(
   queryTokens: string[],
-  corpusFtsValues: string[],
+  corpusTexts: string[],
 ): Map<string, number> {
-  const totalDocs = corpusFtsValues.length;
+  const totalDocs = corpusTexts.length;
   const idf = new Map<string, number>();
 
   for (const token of queryTokens) {
     let docCount = 0;
-    for (const ftsValue of corpusFtsValues) {
-      if (ftsValue.includes(token)) {
+    for (const text of corpusTexts) {
+      if (text.includes(token)) {
         docCount++;
       }
     }
@@ -113,20 +110,19 @@ function computeIdf(
 }
 
 /**
- * keywordScore computes a TF-IDF score for a single chunk against query tokens.
+ * keywordScore computes a TF-IDF score for one normalized chunk text against query tokens.
  */
 function keywordScore(
-  chunkFtsValue: string,
+  text: string,
   queryTokens: string[],
   idf: Map<string, number>,
 ): number {
-  const tokens = chunkFtsValue.split(/\s+/).filter((t) => t.length > 0);
-  const tf = computeTermFrequencies(tokens);
+  const tf = computeTermFrequencies(text.split(" "));
   const maxTf = Math.max(1, ...tf.values());
 
   let score = 0;
   for (const token of queryTokens) {
-    const termFreq = tf.get(token) ?? 0;
+    const termFreq = countPhrase(text, token);
     const normalizedTf = termFreq / maxTf;
     const tokenIdf = idf.get(token) ?? 1;
     score += normalizedTf * tokenIdf;
@@ -191,12 +187,12 @@ export function searchKeyword(
   const queryTokens = tokenize(query);
   if (queryTokens.length === 0) return [];
 
-  const ftsValues = chunks.map((c) => c.fts_value);
-  const idf = computeIdf(queryTokens, ftsValues);
+  const texts = chunks.map((chunk) => normalizeWords(chunk.fts_value));
+  const idf = computeIdf(queryTokens, texts);
 
   const scored: SearchResultRow[] = [];
 
-  for (const chunk of chunks) {
+  for (const [index, chunk] of chunks.entries()) {
     // Apply QuadFilter-style inclusion filtering
     if (filter?.subjects?.length && !filter.subjects.includes(chunk.subject)) {
       continue;
@@ -211,7 +207,7 @@ export function searchKeyword(
       continue;
     }
 
-    const score = keywordScore(chunk.fts_value, queryTokens, idf);
+    const score = keywordScore(texts[index]!, queryTokens, idf);
     if (score > 0) {
       scored.push({
         chunkId: chunk.id!,
