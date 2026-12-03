@@ -6,8 +6,8 @@
   },
   "coverageAnalysis": "off",
   "mutate": ["src/**/*.ts", "!src/**/*.test.ts", "!src/**/idb-test-support.ts"],
-  "concurrency": 4,
-  "reporters": ["clear-text", "html", "json"],
+  "concurrency": 2,
+  "reporters": ["clear-text", "html"],
   "thresholds": {
     "break": null
   }
