@@ -42,9 +42,8 @@ export class PatchTransaction implements IndexeddbTransaction {
   }
 
   public delete(quad: rdfjs.Quad): void {
-    if (this.inserted.delete(quadKey(quad))) {
-      return; // add + delete of the same quad nets to nothing
-    }
+    // The quad may also be stored, so dropping a buffered insert is not enough.
+    this.inserted.delete(quadKey(quad));
     // Deleting an absent quad is a no-op at commit (delete by key), so the
     // quad is retained here only for its key.
     this.deleted.set(quadKey(quad), quad);
