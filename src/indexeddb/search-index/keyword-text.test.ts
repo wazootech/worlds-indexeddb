@@ -32,6 +32,8 @@ function find(query: string, texts: string[]): string[] {
 const queries: Array<[string, string[]]> = [
   ["covid-19", [VACCINE]],
   ["covid 19", [VACCINE]],
+  ["covid -- 19", [VACCINE]],
+  ["covid--19", [VACCINE]],
   ["COVID-19!", [VACCINE]],
   ["vaccine", [VACCINE]],
   ["two", [VACCINE]],
