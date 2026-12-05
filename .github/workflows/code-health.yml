@@ -28,7 +28,7 @@ jobs:
           src/indexeddb/rdfjs-store/idb-stream.ts 242
           src/indexeddb/rdfjs-store/indexeddb-store.ts 332
           src/indexeddb/search-index/idb-chunk-store.ts 181
-          src/indexeddb/search-index/js-search-engine.ts 257
+          src/indexeddb/search-index/js-search-engine.ts 214
           ALLOW
           fail=0
           while read -r f; do

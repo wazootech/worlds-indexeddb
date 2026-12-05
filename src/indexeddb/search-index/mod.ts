@@ -14,12 +14,11 @@ export {
 export type { ProjectorOptions } from "./idb-search-index-projector.ts";
 export {
   cosineSimilarity,
-  fuseWithRrf,
-  RRF_K,
   searchKeyword,
   searchVector,
   tokenize,
 } from "./js-search-engine.ts";
+export { fuseWithRrf, RRF_K } from "./rrf-fusion.ts";
 export { buildSearchResultId } from "./build-search-result-id.ts";
 export { createProjectingCommit } from "./idb-projecting-commit.ts";
 export type { ProjectingCommitOptions } from "./idb-projecting-commit.ts";
