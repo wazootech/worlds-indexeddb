@@ -23,16 +23,18 @@ import { DataFactory } from "@wazootech/sparql-engine";
 import { filterQuads } from "@wazootech/worlds-sdk/quad-store";
 import { buildSearchResultId } from "./build-search-result-id.ts";
 import type { IdbChunkStore, SearchChunkRecord } from "./idb-chunk-store.ts";
-import {
-  fuseWithRrf,
-  searchKeyword,
-  searchVector,
-} from "./js-search-engine.ts";
+import { searchKeyword, searchVector } from "./js-search-engine.ts";
+import { fuseWithRrf, resultScore } from "./rrf-fusion.ts";
 import { reindexChunks } from "./idb-reindex.ts";
 
 /** SearchRequestWithProfile extends SearchRequest with memory profile overrides. */
 interface SearchRequestWithProfile extends SearchRequest {
   topK?: number;
+  /**
+   * minScore drops results scored below it. The score is the RRF sum when
+   * both branches matched, else the one branch's own score: TF-IDF for
+   * keyword-only and cosine similarity for vector-only searches.
+   */
   minScore?: number;
 }
 
@@ -167,7 +169,7 @@ export class IndexeddbSearchIndex implements SearchIndexInterface {
     // 5. Build SearchResult array with stable IDs
     const results: SearchResult[] = [];
     for (const row of fusedResults) {
-      const score = row.keywordScore ?? 0;
+      const score = resultScore(row);
       if (score < minScore) continue;
 
       const searchResultBase = {

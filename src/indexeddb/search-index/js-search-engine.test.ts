@@ -2,8 +2,6 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
   cosineSimilarity,
-  fuseWithRrf,
-  RRF_K,
   searchKeyword,
   searchVector,
   tokenize,
@@ -154,62 +152,4 @@ test("searchVector - returns empty for empty query vector", () => {
   ];
   const results = searchVector([], chunks, 10);
   assert.deepStrictEqual(results.length, 0);
-});
-
-test("fuseWithRrf - combines keyword and vector results with RRF", () => {
-  const keywordResults = [
-    {
-      chunkId: 1,
-      subject: "urn:s1",
-      predicate: "urn:p",
-      graph: "urn:g",
-      value: "text1",
-      keywordRank: 1,
-    },
-    {
-      chunkId: 2,
-      subject: "urn:s2",
-      predicate: "urn:p",
-      graph: "urn:g",
-      value: "text2",
-      keywordRank: 2,
-    },
-  ];
-  const vectorResults = [
-    {
-      chunkId: 2,
-      subject: "urn:s2",
-      predicate: "urn:p",
-      graph: "urn:g",
-      value: "text2",
-      vectorRank: 1,
-    },
-    {
-      chunkId: 3,
-      subject: "urn:s3",
-      predicate: "urn:p",
-      graph: "urn:g",
-      value: "text3",
-      vectorRank: 1,
-    },
-  ];
-
-  const fused = fuseWithRrf(keywordResults, vectorResults, 10);
-  assert.deepStrictEqual(fused.length, 3);
-
-  // Chunk 2 appears in both branches, so its score should be highest
-  const chunk2 = fused.find((r) => r.chunkId === 2);
-  const chunk1 = fused.find((r) => r.chunkId === 1);
-  const chunk3 = fused.find((r) => r.chunkId === 3);
-  assert.deepStrictEqual(!!chunk2, true);
-  assert.deepStrictEqual(!!chunk1, true);
-  assert.deepStrictEqual(!!chunk3, true);
-
-  // Chunk 2 (in both) should have highest score
-  assert.deepStrictEqual(chunk2!.keywordScore! > chunk1!.keywordScore!, true);
-  assert.deepStrictEqual(chunk2!.keywordScore! > chunk3!.keywordScore!, true);
-});
-
-test("fuseWithRrf - RRF_K constant is 60", () => {
-  assert.deepStrictEqual(RRF_K, 60);
 });
