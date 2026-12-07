@@ -6,6 +6,7 @@
   <em>IndexedDB durable backend for Worlds — RDF/JS quad store, hybrid search, and SDK factory, browser-native.</em>
   <br /><br />
   <a href="https://www.npmjs.com/package/@wazootech/worlds-indexeddb"><img src="https://img.shields.io/npm/v/%40wazootech%2Fworlds-indexeddb" alt="npm" /></a>
+  <a href="https://www.npmjs.com/package/@wazootech/worlds-indexeddb"><img src="https://img.shields.io/npm/dm/%40wazootech%2Fworlds-indexeddb" alt="npm downloads" /></a>
   <a href="https://github.com/wazootech/worlds-indexeddb"><img src="https://img.shields.io/badge/GitHub-black?logo=github" alt="GitHub" /></a>
 </p>
 
