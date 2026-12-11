@@ -72,7 +72,7 @@
     "@stryker-mutator/core": "10.1.1",
     "@tensorflow/tfjs": "^4.22.0",
     "@tensorflow/tfjs-backend-wasm": "^4.22.0",
-    "@types/node": "24.19.4",
+    "@types/node": "26.6.11",
     "fake-indexeddb": "^6.0.0",
     "oxlint": "1.97.0",
     "tsdown": "0.23.8",
